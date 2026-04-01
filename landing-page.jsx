@@ -239,7 +239,7 @@ export default function LandingPage() {
 
       {/* ═══ PROMO BANNER ═══ */}
       <div style={{background:C.green,padding:"10px 24px",textAlign:"center",fontSize:14,fontWeight:700,color:"#000",letterSpacing:0.5}}>
-        Use code <span style={{background:"#000",color:C.green,padding:"2px 10px",borderRadius:4,margin:"0 6px",letterSpacing:2}}>NOUR</span> to get 20% OFF & 1 FREE Reset Credit
+        Use code <span style={{background:"#000",color:C.green,padding:"2px 10px",borderRadius:4,margin:"0 6px",letterSpacing:2}}>NOUR</span> to get 50% OFF
       </div>
 
       {/* ═══ NAV ═══ */}
@@ -363,7 +363,7 @@ export default function LandingPage() {
 
           <div className="step-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:1,marginTop:40,background:C.cardBorder,borderRadius:20,overflow:"hidden"}}>
             {[
-              {n:"01",t:"Choose your account",d:"Pick your funded account size — up to $150K. Use code NOUR to get 20% OFF & 1 FREE Reset Credit."},
+              {n:"01",t:"Choose your account",d:"Pick your funded account size — up to $150K. Use code NOUR to get 50% OFF."},
               {n:"02",t:"Complete 10 trades",d:"Pass a simple evaluation with just 10 trades. No time limit. Trade stocks or options."},
               {n:"03",t:"Keep your profits",d:"Once funded, you keep 100% of your profits. Request instant payouts anytime."},
             ].map((s,i) => (
@@ -433,122 +433,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ═══════════ MARCH COMPETITION — Video Background ═══════════ */}
-      <section id="competition" className="vq-section vq-video-section" style={{padding:"64px 32px",position:"relative",overflow:"hidden",borderTop:`1px solid ${C.cardBorder}`}}>
-        <BgVideo src="https://github.com/nourtrades/vanquish/releases/download/v1.0/icantchillyet_Realistic_cinematic_3840__2160_image_trading_co_8d96d1a8-3c6f-4874-bf78-c7f737bd21e2_1.mp4" />
-        <div style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.65)",zIndex:0}} />
-
-        <div style={{...S,maxWidth:720,textAlign:"center",position:"relative",zIndex:1}}>
-          <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(0,200,83,0.1)",borderRadius:100,padding:"6px 18px",marginBottom:24}}>
-            <div style={{width:8,height:8,borderRadius:"50%",background:C.green,animation:"pulse 2s ease infinite"}} />
-            <span style={{fontSize:12,fontWeight:700,color:C.green,letterSpacing:2}}>LIVE</span>
-          </div>
-
-          <h2 style={{...h2s,textAlign:"center"}}>March Payout<br/>Competition</h2>
-          <p style={{fontSize:17,color:C.textSoft,marginTop:16,marginBottom:24,lineHeight:1.7}}>$10,000+ in total prizes. Highest payouts this month win.</p>
-
-          {/* Prize tiers */}
-          <div style={{display:"flex",flexDirection:"column",gap:4,maxWidth:420,margin:"0 auto 24px"}}>
-            {[
-              {p:"1st",v:"$5,000",hl:true},
-              {p:"2nd",v:"$2,500"},
-              {p:"3rd",v:"$1,500"},
-              {p:"4th",v:"$500"},
-              {p:"5th",v:"Free 150K + Reset"},
-            ].map((r,i) => (
-              <div key={i} style={{display:"flex",justifyContent:"space-between",padding:"14px 24px",borderRadius:10,background:r.hl?"rgba(0,200,83,0.08)":"rgba(255,255,255,0.03)",border:r.hl?"1px solid rgba(0,200,83,0.25)":`1px solid ${C.cardBorder}`,backdropFilter:"blur(4px)"}}>
-                <span style={{fontSize:14,fontWeight:700,color:r.hl?C.green:C.textSoft}}>{r.p}</span>
-                <span style={{fontSize:15,fontWeight:800,color:r.hl?C.green:"#fff"}}>{r.v}</span>
-              </div>
-            ))}
-          </div>
-
-          <div style={{marginBottom:24}}>
-            <div style={{fontSize:11,fontWeight:700,letterSpacing:3,color:C.textMuted,marginBottom:14}}>ENDS IN</div>
-            <Countdown />
-          </div>
-
-          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-            <button onClick={() => setShowBoard(!showBoard)} style={btn}>{showBoard ? "Hide Leaderboard" : "View Leaderboard"}</button>
-            <button onClick={() => { setShowSubmit(!showSubmit); setSubmitStatus(null); }} style={{...btn,background:"transparent",color:"#fff",border:"1px solid rgba(255,255,255,0.2)"}}>{showSubmit ? "Close Form" : "Submit Your Payout"}</button>
-          </div>
-
-          {/* ── Submit Payout Form ── */}
-          {showSubmit && (
-            <div style={{marginTop:48,maxWidth:480,marginLeft:"auto",marginRight:"auto",background:"rgba(0,0,0,0.6)",border:`1px solid ${C.cardBorder}`,borderRadius:16,overflow:"hidden",backdropFilter:"blur(12px)",padding:36}}>
-              <h3 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:28,letterSpacing:2,marginBottom:8,color:"#fff"}}>Submit Your Payout</h3>
-              <p style={{fontSize:14,color:"rgba(255,255,255,0.5)",marginBottom:28,lineHeight:1.6}}>Submit your payout details for the March competition. All submissions are reviewed before appearing on the leaderboard.</p>
-              <form onSubmit={async (e) => {
-                e.preventDefault();
-                setSubmitStatus(null);
-                setSubmitting(true);
-                try {
-                  const fd = new FormData();
-                  fd.append("name", submitForm.name.trim());
-                  fd.append("payout", submitForm.payout);
-                  if (submitForm.screenshot) fd.append("screenshot", submitForm.screenshot);
-                  const res = await fetch("/api/submissions", { method: "POST", body: fd });
-                  const data = await res.json();
-                  if (data.success) {
-                    setSubmitStatus({ type: "success", message: "Payout submitted! It will appear on the leaderboard once approved." });
-                    setSubmitForm({ name: "", payout: "", screenshot: null });
-                    e.target.reset();
-                  } else {
-                    throw new Error(data.error || "Submission failed");
-                  }
-                } catch (err) {
-                  setSubmitStatus({ type: "error", message: err.message || "Something went wrong. Please try again." });
-                } finally {
-                  setSubmitting(false);
-                }
-              }}>
-                <label style={{display:"block",fontSize:11,fontWeight:700,letterSpacing:2,color:C.green,marginBottom:8}}>YOUR NAME / ALIAS</label>
-                <input type="text" value={submitForm.name} onChange={e => setSubmitForm({...submitForm, name: e.target.value})} placeholder="e.g. TraderX" required style={{width:"100%",padding:"14px 18px",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:10,color:"#fff",fontSize:15,fontFamily:"Inter,sans-serif",outline:"none",marginBottom:20}} />
-
-                <label style={{display:"block",fontSize:11,fontWeight:700,letterSpacing:2,color:C.green,marginBottom:8}}>PAYOUT AMOUNT ($)</label>
-                <input type="number" value={submitForm.payout} onChange={e => setSubmitForm({...submitForm, payout: e.target.value})} placeholder="e.g. 5000" min="1" step="0.01" required style={{width:"100%",padding:"14px 18px",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:10,color:"#fff",fontSize:15,fontFamily:"Inter,sans-serif",outline:"none",marginBottom:20}} />
-
-                <label style={{display:"block",fontSize:11,fontWeight:700,letterSpacing:2,color:C.green,marginBottom:8}}>PAYOUT SCREENSHOT (OPTIONAL)</label>
-                <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={e => setSubmitForm({...submitForm, screenshot: e.target.files[0] || null})} style={{width:"100%",padding:"14px 18px",background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:10,color:"#fff",fontSize:14,fontFamily:"Inter,sans-serif",outline:"none",marginBottom:24}} />
-
-                <button type="submit" disabled={submitting} style={{width:"100%",padding:16,background:C.green,border:"none",borderRadius:100,color:"#000",fontSize:16,fontWeight:700,cursor:submitting?"not-allowed":"pointer",fontFamily:"Inter,sans-serif",opacity:submitting?0.5:1,transition:"opacity .2s"}}>{submitting ? "Submitting..." : "Submit Payout"}</button>
-              </form>
-              {submitStatus && (
-                <div style={{marginTop:20,padding:"14px 18px",borderRadius:10,fontSize:14,fontWeight:600,textAlign:"center",background:submitStatus.type==="success"?"rgba(0,200,83,0.1)":"rgba(255,50,50,0.1)",border:submitStatus.type==="success"?"1px solid rgba(0,200,83,0.25)":"1px solid rgba(255,50,50,0.25)",color:submitStatus.type==="success"?C.green:"#ff5555"}}>{submitStatus.message}</div>
-              )}
-            </div>
-          )}
-
-          {/* ── Live Leaderboard Table ── */}
-          {showBoard && (
-            <div style={{marginTop:48,maxWidth:480,marginLeft:"auto",marginRight:"auto",background:"rgba(0,0,0,0.6)",border:`1px solid ${C.cardBorder}`,borderRadius:16,overflow:"hidden",backdropFilter:"blur(12px)"}}>
-              <div style={{display:"grid",gridTemplateColumns:"60px 1fr 120px",padding:"14px 24px",borderBottom:`1px solid ${C.cardBorder}`,background:"rgba(0,200,83,0.06)"}}>
-                {["PLACE","NAME","PAYOUT"].map(h => (
-                  <span key={h} style={{fontSize:11,fontWeight:700,letterSpacing:2,color:C.green,textAlign:h==="PAYOUT"?"right":"left"}}>{h}</span>
-                ))}
-              </div>
-              {!leaderboard ? (
-                <div style={{padding:40,textAlign:"center",color:"rgba(255,255,255,0.5)",fontSize:14}}>Loading leaderboard...</div>
-              ) : leaderboard.traders && leaderboard.traders.length > 0 ? leaderboard.traders.map((t,i) => {
-                const isTop3 = i < 3;
-                return (
-                  <div key={t.name} style={{display:"grid",gridTemplateColumns:"60px 1fr 120px",padding:"14px 24px",borderBottom:`1px solid ${C.cardBorder}`,background:isTop3?"rgba(0,200,83,0.04)":"transparent"}}>
-                    <span style={{fontSize:14,fontWeight:800,color:isTop3?C.green:"#fff"}}>{t.rank}</span>
-                    <span style={{fontSize:14,fontWeight:600,color:"#fff"}}>{t.name}</span>
-                    <span style={{fontSize:14,fontWeight:700,color:isTop3?C.green:"#fff",textAlign:"right"}}>${t.payout.toLocaleString()}</span>
-                  </div>
-                );
-              }) : (
-                <div style={{padding:"36px 24px",textAlign:"center"}}>
-                  <div style={{fontSize:28,marginBottom:12}}>&#127942;</div>
-                  <div style={{fontSize:15,fontWeight:600,color:"#fff",marginBottom:6}}>No submissions yet</div>
-                  <div style={{fontSize:13,color:"rgba(255,255,255,0.45)",lineHeight:1.6}}>Be the first to submit your payout and claim the top spot!</div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* March Competition section removed for April */}
 
       {/* ═══════════ FAQ — Subtle noise texture ═══════════ */}
       <section id="faq" className="vq-section" style={{padding:"64px 32px",position:"relative",overflow:"hidden",borderTop:`1px solid ${C.cardBorder}`}}>
@@ -560,7 +445,7 @@ export default function LandingPage() {
           <h2 style={{...h2s,marginBottom:28}}>Frequently asked<br/>questions</h2>
           <FAQ q="What is Vanquish Trader?" a="Vanquish Trader is the first regulated options prop firm. They provide funded accounts for traders to trade stocks and options with up to $150K in capital — without risking your own money. You keep 100% of the profits." />
           <FAQ q="How does the evaluation work?" a="Complete just 10 trades with no time limit. Once you pass, you get your funded account and can start trading immediately. No complicated rules." />
-          <FAQ q="What does code NOUR get me?" a="Code NOUR gives you a special discount on all Vanquish Trader packages. It's an exclusive deal through the Nour Trades partnership." />
+          <FAQ q="What does code NOUR get me?" a="Code NOUR gives you 50% OFF all Vanquish Trader packages. It's an exclusive deal through the Nour Trades partnership." />
           <FAQ q="How do payouts work?" a="You keep 100% of your trading profits. Payouts are processed instantly when you request them — no waiting periods or complicated processes." />
           <FAQ q="What markets can I trade?" a="Vanquish Trader supports both stocks and options. Trade your preferred strategies across US equity markets with your funded account." />
         </div>
@@ -574,7 +459,7 @@ export default function LandingPage() {
 
         <div style={{...S,position:"relative",zIndex:1}}>
           <h2 style={{...h2s,fontSize:"clamp(32px,5vw,56px)",maxWidth:800,margin:"0 auto"}}>Start trading with funded capital</h2>
-          <p style={{...sub,margin:"24px auto 0",textAlign:"center",maxWidth:480}}>Use code NOUR to get 20% OFF & 1 FREE Reset Credit. No risk to your own money.</p>
+          <p style={{...sub,margin:"24px auto 0",textAlign:"center",maxWidth:480}}>Use code NOUR to get 50% OFF. No risk to your own money.</p>
           <div style={{marginTop:28}}>
             <a href={LINK} target="_blank" rel="noopener noreferrer" style={{...btn,fontSize:18,padding:"18px 48px",boxShadow:"0 0 40px rgba(0,200,83,0.25)"}}>Get Funded</a>
           </div>
