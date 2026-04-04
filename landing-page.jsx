@@ -213,6 +213,36 @@ export default function LandingPage() {
   const [submitForm, setSubmitForm] = useState({ name: "", payout: "", screenshot: null });
   const [submitStatus, setSubmitStatus] = useState(null); // { type: "success"|"error", message }
   const [submitting, setSubmitting] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [emailStatus, setEmailStatus] = useState(null);
+  const [emailSubmitting, setEmailSubmitting] = useState(false);
+
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    const trimmed = emailInput.trim();
+    if (!trimmed) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setEmailStatus({ type: "error", message: "Please enter a valid email" });
+      return;
+    }
+    setEmailSubmitting(true);
+    setEmailStatus(null);
+    try {
+      const r = await fetch("/api/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || "Failed");
+      setEmailStatus({ type: "success", message: "You're in! We'll notify you of exclusive offers." });
+      setEmailInput("");
+    } catch (err) {
+      setEmailStatus({ type: "error", message: err.message || "Something went wrong" });
+    } finally {
+      setEmailSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const h = () => setScrollY(window.scrollY);
@@ -279,6 +309,23 @@ export default function LandingPage() {
               <a href={LINK} target="_blank" rel="noopener noreferrer" style={btn}>Get Funded</a>
               <a href="#video" style={{...btn,background:"transparent",color:"#fff",border:"1px solid rgba(255,255,255,0.15)"}}>Watch Video</a>
             </div>
+            <form onSubmit={handleEmailSubmit} style={{display:"flex",gap:8,maxWidth:480,margin:"20px auto 0",flexWrap:"wrap",justifyContent:"center"}}>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={emailInput}
+                onChange={e => setEmailInput(e.target.value)}
+                style={{flex:"1 1 260px",padding:"14px 20px",borderRadius:100,border:`1px solid ${C.cardBorder}`,background:"rgba(255,255,255,0.05)",color:"#fff",fontSize:15,fontFamily:"Inter,sans-serif",outline:"none"}}
+              />
+              <button type="submit" disabled={emailSubmitting} style={{...btn,padding:"14px 28px",fontSize:15,opacity:emailSubmitting?0.6:1}}>
+                {emailSubmitting ? "Sending..." : "Get Exclusive Offers"}
+              </button>
+              {emailStatus && (
+                <div style={{width:"100%",textAlign:"center",marginTop:8,fontSize:13,fontWeight:500,color:emailStatus.type==="success"?C.green:"#ff4444"}}>
+                  {emailStatus.message}
+                </div>
+              )}
+            </form>
             <a href="https://www.trustpilot.com/review/vanquishtrader.com" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:10,marginTop:24,textDecoration:"none",padding:"14px 28px",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:12,backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)"}}>
               <span style={{fontSize:14,fontWeight:600,color:"#fff"}}>Excellent</span>
               <div style={{display:"flex",gap:2}}>

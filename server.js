@@ -8,6 +8,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const DATA_FILE = path.join(__dirname, "leaderboard.json");
 const SUBS_FILE = path.join(__dirname, "submissions.json");
+const EMAILS_FILE = path.join(__dirname, "emails.json");
 const UPLOADS_DIR = path.join(__dirname, "uploads");
 
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR);
@@ -195,6 +196,52 @@ app.post("/api/submissions/:id/deny", (req, res) => {
     res.json({ success: true, submission: sub });
   } catch (err) {
     res.status(500).json({ error: "Failed to deny submission" });
+  }
+});
+
+// ═══════════ EMAIL COLLECTION ENDPOINTS ═══════════
+
+function readEmails() {
+  try {
+    return JSON.parse(fs.readFileSync(EMAILS_FILE, "utf-8"));
+  } catch {
+    return { emails: [] };
+  }
+}
+function writeEmails(data) {
+  fs.writeFileSync(EMAILS_FILE, JSON.stringify(data, null, 2) + "\n");
+}
+
+app.post("/api/emails", (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email || typeof email !== "string") {
+      return res.status(400).json({ error: "Email is required" });
+    }
+    const trimmed = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      return res.status(400).json({ error: "Invalid email format" });
+    }
+    const data = readEmails();
+    if (data.emails.some((e) => e.email === trimmed)) {
+      return res.json({ success: true });
+    }
+    data.emails.push({
+      email: trimmed,
+      subscribedAt: new Date().toISOString(),
+    });
+    writeEmails(data);
+    res.json({ success: true });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to save email" });
+  }
+});
+
+app.get("/api/emails", (_req, res) => {
+  try {
+    res.json(readEmails());
+  } catch (err) {
+    res.status(500).json({ error: "Failed to read emails" });
   }
 });
 
