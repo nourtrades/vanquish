@@ -216,6 +216,7 @@ export default function LandingPage() {
   const [emailInput, setEmailInput] = useState("");
   const [emailStatus, setEmailStatus] = useState(null);
   const [emailSubmitting, setEmailSubmitting] = useState(false);
+  const [showEmailPopup, setShowEmailPopup] = useState(false);
 
   const handleEmailSubmit = async (e) => {
     e.preventDefault();
@@ -309,23 +310,9 @@ export default function LandingPage() {
               <a href={LINK} target="_blank" rel="noopener noreferrer" style={btn}>Get Funded</a>
               <a href="#video" style={{...btn,background:"transparent",color:"#fff",border:"1px solid rgba(255,255,255,0.15)"}}>Watch Video</a>
             </div>
-            <form onSubmit={handleEmailSubmit} style={{display:"flex",gap:8,maxWidth:480,margin:"20px auto 0",flexWrap:"wrap",justifyContent:"center"}}>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                value={emailInput}
-                onChange={e => setEmailInput(e.target.value)}
-                style={{flex:"1 1 260px",padding:"14px 20px",borderRadius:100,border:`1px solid ${C.cardBorder}`,background:"rgba(255,255,255,0.05)",color:"#fff",fontSize:15,fontFamily:"Inter,sans-serif",outline:"none"}}
-              />
-              <button type="submit" disabled={emailSubmitting} style={{...btn,padding:"14px 28px",fontSize:15,opacity:emailSubmitting?0.6:1}}>
-                {emailSubmitting ? "Sending..." : "Get Exclusive Offers"}
-              </button>
-              {emailStatus && (
-                <div style={{width:"100%",textAlign:"center",marginTop:8,fontSize:13,fontWeight:500,color:emailStatus.type==="success"?C.green:"#ff4444"}}>
-                  {emailStatus.message}
-                </div>
-              )}
-            </form>
+            <button onClick={()=>setShowEmailPopup(true)} style={{...btn,background:"transparent",color:"#fff",border:`1px solid ${C.green}`,marginTop:16,padding:"12px 28px",fontSize:14}}>
+              Get Exclusive Offers
+            </button>
             <a href="https://www.trustpilot.com/review/vanquishtrader.com" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:10,marginTop:24,textDecoration:"none",padding:"14px 28px",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:12,backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)"}}>
               <span style={{fontSize:14,fontWeight:600,color:"#fff"}}>Excellent</span>
               <div style={{display:"flex",gap:2}}>
@@ -541,6 +528,34 @@ export default function LandingPage() {
           <div style={{borderTop:`1px solid ${C.cardBorder}`,marginTop:28,paddingTop:20,fontSize:12,color:"#FFFFFF"}}>© {new Date().getFullYear()} StockHours LLC. All rights reserved.</div>
         </div>
       </footer>
+
+      {/* ═══════════ EMAIL POPUP ═══════════ */}
+      {showEmailPopup && (
+        <div onClick={()=>setShowEmailPopup(false)} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.7)",backdropFilter:"blur(6px)",WebkitBackdropFilter:"blur(6px)",zIndex:9999,display:"flex",alignItems:"center",justifyContent:"center",padding:24}}>
+          <div onClick={e=>e.stopPropagation()} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:20,padding:"48px 36px",maxWidth:440,width:"100%",textAlign:"center",position:"relative"}}>
+            <button onClick={()=>setShowEmailPopup(false)} style={{position:"absolute",top:16,right:16,background:"none",border:"none",color:"#fff",fontSize:22,cursor:"pointer",lineHeight:1}}>&#x2715;</button>
+            <h3 style={{fontFamily:"'Bebas Neue',sans-serif",fontSize:32,letterSpacing:2,color:"#fff",margin:"0 0 8px"}}>Exclusive Offers</h3>
+            <p style={{fontSize:15,color:C.textSoft,lineHeight:1.6,margin:"0 0 24px"}}>Be the first to know about deals, promotions, and new features.</p>
+            <form onSubmit={handleEmailSubmit} style={{display:"flex",flexDirection:"column",gap:12}}>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                value={emailInput}
+                onChange={e=>setEmailInput(e.target.value)}
+                style={{padding:"14px 20px",borderRadius:100,border:`1px solid ${C.cardBorder}`,background:"rgba(255,255,255,0.05)",color:"#fff",fontSize:15,fontFamily:"Inter,sans-serif",outline:"none",width:"100%",boxSizing:"border-box"}}
+              />
+              <button type="submit" disabled={emailSubmitting} style={{...btn,width:"100%",justifyContent:"center",padding:"14px 28px",fontSize:15,opacity:emailSubmitting?0.6:1}}>
+                {emailSubmitting ? "Sending..." : "Get Exclusive Offers"}
+              </button>
+              {emailStatus && (
+                <div style={{fontSize:13,fontWeight:500,color:emailStatus.type==="success"?C.green:"#ff4444"}}>
+                  {emailStatus.message}
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
