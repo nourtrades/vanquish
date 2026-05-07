@@ -270,7 +270,7 @@ export default function LandingPage() {
 
       {/* ═══ PROMO BANNER ═══ */}
       <div style={{background:C.green,padding:"10px 24px",textAlign:"center",fontSize:14,fontWeight:700,color:"#000",letterSpacing:0.5}}>
-        Use code <span style={{background:"#000",color:C.green,padding:"2px 10px",borderRadius:4,margin:"0 6px",letterSpacing:2}}>NOUR</span> to get 50% OFF
+        Use code <span style={{background:"#000",color:C.green,padding:"2px 10px",borderRadius:4,margin:"0 6px",letterSpacing:2}}>NOUR</span> to get 35% OFF
       </div>
 
       {/* ═══ NAV ═══ */}
@@ -397,7 +397,7 @@ export default function LandingPage() {
 
           <div className="step-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:1,marginTop:40,background:C.cardBorder,borderRadius:20,overflow:"hidden"}}>
             {[
-              {n:"01",t:"Choose your account",d:"Pick your funded account size — up to $150K. Use code NOUR to get 50% OFF."},
+              {n:"01",t:"Choose your account",d:"Pick your funded account size — up to $150K. Use code NOUR to get 35% OFF."},
               {n:"02",t:"Complete 10 trades",d:"Pass a simple evaluation with just 10 trades. No time limit. Trade stocks or options."},
               {n:"03",t:"Keep your profits",d:"Once funded, you keep 100% of your profits. Request instant payouts anytime."},
             ].map((s,i) => (
@@ -479,7 +479,7 @@ export default function LandingPage() {
           <h2 style={{...h2s,marginBottom:28}}>Frequently asked<br/>questions</h2>
           <FAQ q="What is Vanquish Trader?" a="Vanquish Trader is the first regulated options prop firm. They provide funded accounts for traders to trade stocks and options with up to $150K in capital — without risking your own money. You keep 100% of the profits." />
           <FAQ q="How does the evaluation work?" a="Complete just 10 trades with no time limit. Once you pass, you get your funded account and can start trading immediately. No complicated rules." />
-          <FAQ q="What does code NOUR get me?" a="Code NOUR gives you 50% OFF all Vanquish Trader packages. It's an exclusive deal through the Nour Trades partnership." />
+          <FAQ q="What does code NOUR get me?" a="Code NOUR gives you 35% OFF all Vanquish Trader packages. It's an exclusive deal through the Nour Trades partnership." />
           <FAQ q="How do payouts work?" a="You keep 100% of your trading profits. Payouts are processed instantly when you request them — no waiting periods or complicated processes." />
           <FAQ q="What markets can I trade?" a="Vanquish Trader supports both stocks and options. Trade your preferred strategies across US equity markets with your funded account." />
         </div>
@@ -493,7 +493,7 @@ export default function LandingPage() {
 
         <div style={{...S,position:"relative",zIndex:1}}>
           <h2 style={{...h2s,fontSize:"clamp(32px,5vw,56px)",maxWidth:800,margin:"0 auto"}}>Start trading with funded capital</h2>
-          <p style={{...sub,margin:"24px auto 0",textAlign:"center",maxWidth:480}}>Use code NOUR to get 50% OFF. No risk to your own money.</p>
+          <p style={{...sub,margin:"24px auto 0",textAlign:"center",maxWidth:480}}>Use code NOUR to get 35% OFF. No risk to your own money.</p>
           <div style={{marginTop:28}}>
             <a href={LINK} target="_blank" rel="noopener noreferrer" style={{...btn,fontSize:18,padding:"18px 48px",boxShadow:"0 0 40px rgba(0,200,83,0.25)"}}>Get Funded</a>
           </div>
