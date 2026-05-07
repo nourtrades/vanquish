@@ -310,9 +310,6 @@ export default function LandingPage() {
               <a href={LINK} target="_blank" rel="noopener noreferrer" style={btn}>Get Funded</a>
               <a href="#video" style={{...btn,background:"transparent",color:"#fff",border:"1px solid rgba(255,255,255,0.15)"}}>Watch Video</a>
             </div>
-            <button onClick={()=>setShowEmailPopup(true)} style={{...btn,background:"transparent",color:"#fff",border:`1px solid ${C.green}`,marginTop:16,padding:"12px 28px",fontSize:14}}>
-              Get Exclusive Offers
-            </button>
             <a href="https://www.trustpilot.com/review/vanquishtrader.com" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:10,marginTop:24,textDecoration:"none",padding:"14px 28px",background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.06)",borderRadius:12,backdropFilter:"blur(8px)",WebkitBackdropFilter:"blur(8px)"}}>
               <span style={{fontSize:14,fontWeight:600,color:"#fff"}}>Excellent</span>
               <div style={{display:"flex",gap:2}}>
